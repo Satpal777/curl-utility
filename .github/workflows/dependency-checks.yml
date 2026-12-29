@@ -53,8 +53,9 @@ jobs:
       - name: Smoke test local server
         run: |
           export CI=true
+          export HASHNODE_GQL_URI='data:application/json,%7B%22data%22%3A%7B%22publication%22%3A%7B%22posts%22%3A%7B%22edges%22%3A%5B%5D%7D%7D%7D%7D'
           PORT=3018 node main.js &
           pid=$!
           trap 'kill "$pid" || true' EXIT
           curl -fsS --retry 10 --retry-connrefused --retry-delay 1 --max-time 20 -o /tmp/home http://127.0.0.1:3018/
-          test -s /tmp/home
+          grep -F 'Total Articles: 0' /tmp/home
