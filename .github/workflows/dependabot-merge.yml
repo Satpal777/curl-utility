@@ -26,7 +26,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           LOCK: package-lock.json
           PROJECT: curl-utility
-          DOMAIN: ascii.satpal.cloud
+          DOMAIN: ascii.satpal.io
         run: |
           node --input-type=module <<'POLICY'
           // No checkout, artifacts, package installs or PR code in this job.
